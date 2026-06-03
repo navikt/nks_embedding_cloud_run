@@ -16,7 +16,7 @@ jobs:
       id-token: write
       packages: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.0.2
       - name: 'Authenticate to GCP'
         uses: 'google-github-actions/auth@v3'
         with:
@@ -45,7 +45,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.0.2
       - name: 'Authenticate to GCP'
         uses: 'google-github-actions/auth@v3'
         with:
@@ -54,7 +54,7 @@ jobs:
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v3'
       - name: 'Setup just'
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
       - name: 'Deploy with just'
         run: just deploy ${{ needs.build.outputs.image }}
       - name: 'Describe service'
